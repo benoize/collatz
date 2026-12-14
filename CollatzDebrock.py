@@ -16,7 +16,6 @@ def countDigits(num):
 def qNum(num):
     res = countDigits(num)
     while res > 9:
-        print(res)
         res= countDigits(res)
     return res
 
@@ -126,25 +125,3 @@ def zCollatzList(**kwargs):
  
     #Return the dataFrame
     return collatzDataframe
-
-
-
-
-def loopNumsCollatz(**kwargs):
-    lowerBound = kwargs['lowerBound']
-    upperBound = kwargs['upperBound']
-    testNumber  = kwargs['testNumber']
-    out = pd.DataFrame()
-    for n in range(lowerBound,upperBound):
-        prime = n
-        resultDataFrame = zCollatzList(zn = testNumber, prime = prime)
-        out = pd.concat([out,resultDataFrame],ignore_index=True)
-
-    filePath = f'C:\\Temp\\collatz_{testNumber}_{lowerBound}_{upperBound}.csv'
-    write_df_to_file(filePath, out)
-
-
-#loopNumsCollatz(lowerBound = 2, upperBound = 5,  testNumber = 265)
-
-df = zCollatzList(z=143, prime=2)
-print(df.to_string(index=False))
